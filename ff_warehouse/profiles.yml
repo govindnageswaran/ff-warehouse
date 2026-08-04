@@ -1,0 +1,9 @@
+ff_warehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../ff.duckdb
+      database: ff
+      schema: main
+      threads: 4

@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Untransformed extracts from nflverse and Sleeper.
+    tables:
+      - name: games
+      - name: players
+      - name: ff_playerids
+      - name: ff_rankings
+      - name: player_stats
+      - name: snap_counts
+      - name: depth_charts
+      - name: injuries
+      - name: trending_adds
+      - name: sleeper_players
+        columns:
+          - name: sleeper_id
+            tests: [unique, not_null]
+      # Declared even in no-league mode. dbt only errors if a model
+      # actually selects from it, and keeping it here means flipping
+      # has_league to true needs no changes in this file.
+      - name: sleeper_rosters
