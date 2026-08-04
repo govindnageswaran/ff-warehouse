@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: dim_player
+    description: >
+      Grain: one row per Sleeper player. Resolves sleeper_id to nflverse
+      gsis_id through three tiers (direct, published crosswalk, fuzzy name
+      match). match_method is retained so consumers can exclude fuzzy matches.
+    columns:
+      - name: player_key
+        description: Surrogate key, hashed from sleeper_id.
+        data_tests: [unique, not_null]
+      - name: sleeper_id
+        description: Sleeper's player identifier. Natural key.
+        data_tests: [unique, not_null]
+      - name: gsis_id
+        description: >
+          nflverse identifier. Null for unresolved players, mostly rookies
+          and practice-squad churn. See assert_crosswalk_coverage.
+      - name: match_method
+        description: How this player was resolved. Audit trail for match quality.
+        data_tests:
+          - accepted_values:
+              values: ['direct', 'crosswalk', 'name_match']
+      - name: position
+        data_tests:
+          - accepted_values:
+              values: ['QB', 'RB', 'WR', 'TE', 'K', 'DEF']
+
+  - name: fct_player_week
+    description: >
+      Grain: one row per player per week. Incremental with a 3-week trailing
+      reprocess window, because the NFL issues stat corrections days after
+      games are played.
+    columns:
+      - name: player_week_key
+        data_tests: [unique, not_null]
+      - name: gsis_id
+        data_tests: [not_null]
+      - name: season
+        data_tests: [not_null]
+      - name: week
+        data_tests: [not_null]
+      - name: fantasy_points_ppr
+        description: Full-PPR scoring. Negative values are possible (fumbles).
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: -10
+              max_value: 70
+              severity: warn
+
+  - name: fct_player_form
+    description: >
+      Grain: one row per player per week, trailing form ENTERING that week.
+      All rolling windows use `1 preceding` as the upper bound, never
+      `current row`. That is the leakage defence.
+    columns:
+      - name: gsis_id
+        data_tests: [not_null]
+      - name: opportunity_share
+        description: (targets + carries) / team total. The stability metric.
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 1
+      - name: target_share
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 1
+              severity: warn
+
+  - name: mart_draft_board
+    description: >
+      Grain: one row per draftable player. Consensus rank and ADP from
+      FantasyPros, with value over replacement derived from league settings
+      in dbt_project.yml vars.
+    columns:
+      - name: sleeper_id
+        data_tests: [unique, not_null]
+      - name: position
+        data_tests:
+          - accepted_values:
+              values: ['QB', 'RB', 'WR', 'TE']
+
+  - name: mart_waiver_board
+    description: >
+      Available players whose usage is trending up. Sorted by trend, not
+      points. In no-league mode this is an unfiltered league-wide risers list.

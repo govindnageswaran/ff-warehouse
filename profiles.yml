@@ -1,0 +1,9 @@
+# Reference copy. dbt reads ~/.dbt/profiles.yml by default; this documents
+# the expected config. Use DBT_PROFILES_DIR=.. to read this one instead.
+ff_warehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../ff.duckdb
+      threads: 4
