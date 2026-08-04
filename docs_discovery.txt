@@ -1,0 +1,156 @@
+============================================================
+ff_rankings
+┌─────────────────────────┬─────────────┬─────────┬─────────┬─────────┬─────────┐
+│       column_name       │ column_type │  null   │   key   │ default │  extra  │
+│         varchar         │   varchar   │ varchar │ varchar │ varchar │ varchar │
+├─────────────────────────┼─────────────┼─────────┼─────────┼─────────┼─────────┤
+│ fp_page                 │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ page_type               │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ ecr_type                │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ player                  │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ id                      │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ pos                     │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ team                    │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ ecr                     │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ sd                      │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ best                    │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│  ·                      │   ·         │  ·      │  ·      │  ·      │  ·      │
+│  ·                      │   ·         │  ·      │  ·      │  ·      │  ·      │
+│  ·                      │   ·         │  ·      │  ·      │  ·      │  ·      │
+│ player_owned_avg        │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ player_owned_espn       │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ player_owned_yahoo      │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ player_image_url        │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ player_square_image_url │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ rank_delta              │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ bye                     │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ mergename               │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ scrape_date             │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ tm                      │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+└─────────────────────────┴─────────────┴─────────┴─────────┴─────────┴─────────┘
+  25 rows (20 shown)                                                  6 columns
+
+┌─────────────────────────────────┬───────────┬──────────┬───┬───────┬──────────────────┬─────────────┬─────────┐
+│             fp_page             │ page_type │ ecr_type │ … │  bye  │    mergename     │ scrape_date │   tm    │
+│             varchar             │  varchar  │ varchar  │ … │ int64 │     varchar      │   varchar   │ varchar │
+├─────────────────────────────────┼───────────┼──────────┼───┼───────┼──────────────────┼─────────────┼─────────┤
+│ /nfl/rankings/best-ball-dst.php │ best-dst  │ bp       │ … │     8 │ Houston Texans   │ 2026-07-31  │ HOU     │
+│ /nfl/rankings/best-ball-dst.php │ best-dst  │ bp       │ … │    10 │ Denver Broncos   │ 2026-07-31  │ DEN     │
+│ /nfl/rankings/best-ball-dst.php │ best-dst  │ bp       │ … │    11 │ Seattle Seahawks │ 2026-07-31  │ SEA     │
+└─────────────────────────────────┴───────────┴──────────┴───┴───────┴──────────────────┴─────────────┴─────────┘
+  3 rows                                                                                   25 columns (7 shown)
+
+============================================================
+ff_playerids
+┌──────────────────┬─────────────┬─────────┬─────────┬─────────┬─────────┐
+│   column_name    │ column_type │  null   │   key   │ default │  extra  │
+│     varchar      │   varchar   │ varchar │ varchar │ varchar │ varchar │
+├──────────────────┼─────────────┼─────────┼─────────┼─────────┼─────────┤
+│ mfl_id           │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ sportradar_id    │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ fantasypros_id   │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ gsis_id          │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ pff_id           │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ sleeper_id       │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ nfl_id           │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ espn_id          │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ yahoo_id         │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ fleaflicker_id   │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│  ·               │   ·         │  ·      │  ·      │  ·      │  ·      │
+│  ·               │   ·         │  ·      │  ·      │  ·      │  ·      │
+│  ·               │   ·         │  ·      │  ·      │  ·      │  ·      │
+│ age              │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ draft_year       │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ draft_round      │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ draft_pick       │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ draft_ovr        │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ twitter_username │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ height           │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ weight           │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ college          │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ db_season        │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+└──────────────────┴─────────────┴─────────┴─────────┴─────────┴─────────┘
+  35 rows (20 shown)                                           6 columns
+
+┌────────┬────────────────────────────────┬────────────────┬───────────┬───┬────────┬────────┬─────────────┬───────────┐
+│ mfl_id │         sportradar_id          │ fantasypros_id │  gsis_id  │ … │ height │ weight │   college   │ db_season │
+│ int64  │            varchar             │     int64      │  varchar  │ … │ int64  │ int64  │   varchar   │   int64   │
+├────────┼────────────────────────────────┼────────────────┼───────────┼───┼────────┼────────┼─────────────┼───────────┤
+│  17462 │ b1ded115-092a-4199-9a55-cab9f… │           NULL │ MEN516487 │ … │     77 │    225 │ Indiana     │      2026 │
+│  17463 │ 2e62e603-363a-425f-8c57-0a160… │           NULL │ SIM639376 │ … │     74 │    203 │ Alabama     │      2026 │
+│  17464 │ NULL                           │           NULL │ NULL      │ … │   NULL │   NULL │ Mississippi │      2026 │
+└────────┴────────────────────────────────┴────────────────┴───────────┴───┴────────┴────────┴─────────────┴───────────┘
+  3 rows                                                                                          35 columns (8 shown)
+
+============================================================
+player_stats
+┌─────────────────────┬─────────────┬─────────┬─────────┬─────────┬─────────┐
+│     column_name     │ column_type │  null   │   key   │ default │  extra  │
+│       varchar       │   varchar   │ varchar │ varchar │ varchar │ varchar │
+├─────────────────────┼─────────────┼─────────┼─────────┼─────────┼─────────┤
+│ player_id           │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ player_name         │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ player_display_name │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ position            │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ position_group      │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ headshot_url        │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ season              │ INTEGER     │ YES     │ NULL    │ NULL    │ NULL    │
+│ week                │ INTEGER     │ YES     │ NULL    │ NULL    │ NULL    │
+│ season_type         │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ game_id             │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│    ·                │    ·        │  ·      │  ·      │  ·      │  ·      │
+│    ·                │    ·        │  ·      │  ·      │  ·      │  ·      │
+│    ·                │    ·        │  ·      │  ·      │  ·      │  ·      │
+│ pt_out_of_bounds    │ INTEGER     │ YES     │ NULL    │ NULL    │ NULL    │
+│ pt_downed           │ INTEGER     │ YES     │ NULL    │ NULL    │ NULL    │
+│ pt_touchback        │ INTEGER     │ YES     │ NULL    │ NULL    │ NULL    │
+│ pt_fair_caught      │ INTEGER     │ YES     │ NULL    │ NULL    │ NULL    │
+│ pt_returned         │ INTEGER     │ YES     │ NULL    │ NULL    │ NULL    │
+│ pt_return_yards     │ INTEGER     │ YES     │ NULL    │ NULL    │ NULL    │
+│ pt_return_tds       │ INTEGER     │ YES     │ NULL    │ NULL    │ NULL    │
+│ pt_net_yards        │ INTEGER     │ YES     │ NULL    │ NULL    │ NULL    │
+│ fantasy_points      │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ fantasy_points_ppr  │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+└─────────────────────┴─────────────┴─────────┴─────────┴─────────┴─────────┘
+  145 rows (20 shown)                                             6 columns
+
+┌────────────┬─────────────┬─────────────────────┬───┬──────────────┬────────────────┬────────────────────┐
+│ player_id  │ player_name │ player_display_name │ … │ pt_net_yards │ fantasy_points │ fantasy_points_ppr │
+│  varchar   │   varchar   │       varchar       │ … │    int32     │     double     │       double       │
+├────────────┼─────────────┼─────────────────────┼───┼──────────────┼────────────────┼────────────────────┤
+│ 00-0000045 │ F.Adams     │ Flozell Adams       │ … │            0 │            0.0 │                0.0 │
+│ 00-0000108 │ D.Akers     │ David Akers         │ … │            0 │            0.0 │                0.0 │
+│ 00-0000585 │ C.Bailey    │ Champ Bailey        │ … │            0 │            0.0 │                0.0 │
+└────────────┴─────────────┴─────────────────────┴───┴──────────────┴────────────────┴────────────────────┘
+  3 rows                                                                            145 columns (6 shown)
+
+============================================================
+sleeper_players
+┌───────────────────┬─────────────┬─────────┬─────────┬─────────┬─────────┐
+│    column_name    │ column_type │  null   │   key   │ default │  extra  │
+│      varchar      │   varchar   │ varchar │ varchar │ varchar │ varchar │
+├───────────────────┼─────────────┼─────────┼─────────┼─────────┼─────────┤
+│ sleeper_id        │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ full_name         │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ position          │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ team              │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ status            │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ injury_status     │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ depth_chart_order │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ years_exp         │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ age               │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ gsis_id           │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ espn_id           │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+└───────────────────┴─────────────┴─────────┴─────────┴─────────┴─────────┘
+  11 rows                                                       6 columns
+
+┌────────────┬──────────────────┬──────────┬─────────┬───┬───────────┬───────┬─────────────┬─────────┐
+│ sleeper_id │    full_name     │ position │  team   │ … │ years_exp │  age  │   gsis_id   │ espn_id │
+│  varchar   │     varchar      │ varchar  │ varchar │ … │   int64   │ int64 │   varchar   │ varchar │
+├────────────┼──────────────────┼──────────┼─────────┼───┼───────────┼───────┼─────────────┼─────────┤
+│ 6462       │ Ellis Richardson │ TE       │ NULL    │ … │         3 │    26 │  00-0035057 │ 3926590 │
+│ 11255      │ Nick Amoah       │ OL       │ NULL    │ … │         3 │  NULL │ NULL        │ NULL    │
+│ 8842       │ Malkelm Morrison │ CB       │ NULL    │ … │         1 │  NULL │ NULL        │ NULL    │
+└────────────┴──────────────────┴──────────┴─────────┴───┴───────────┴───────┴─────────────┴─────────┘
+  3 rows                                                                        11 columns (8 shown)
+
