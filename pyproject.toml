@@ -9,9 +9,12 @@ dependencies = [
     "dbt-duckdb>=1.9",
     "duckdb>=1.1",
     "nflreadpy>=0.1.5",
+    "numpy>=2.5.1",
     "ollama>=0.6.2",
+    "pandas>=3.0.5",
     "polars>=1.0",
     "pyarrow>=25.0.0",
+    "pyyaml>=6.0.3",
     "requests>=2.32",
 ]
 

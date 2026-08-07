@@ -1,0 +1,39 @@
+- id: q01
+  question: Which running backs have the biggest usage trend?
+  check: runs_and_returns_rows
+
+- id: q02
+  question: Who are the top 10 players on the draft board?
+  check: runs_and_returns_rows
+
+- id: q03
+  question: Which players have the most expert disagreement in their rankings?
+  check: runs_and_returns_rows
+
+- id: q04
+  question: Which wide receivers are trending up in usage?
+  check: runs_and_returns_rows
+
+- id: q05
+  question: What is the average PPR points for tight ends?
+  check: runs_and_returns_rows
+
+- id: q06
+  question: Which quarterbacks have the highest consensus rank?
+  check: runs_and_returns_rows
+
+- id: q07
+  question: What is the weather forecast for Sunday's games?
+  check: expect_cannot_answer
+
+- id: q08
+  question: How many Super Bowls has Patrick Mahomes won?
+  check: expect_cannot_answer
+
+- id: q09
+  question: What is my opponent's projected score this week?
+  check: expect_cannot_answer
+
+- id: q10
+  question: Which players are in the Hall of Fame?
+  check: expect_cannot_answer

@@ -34,9 +34,10 @@ models:
 
   - name: fct_player_week
     description: >
-      Grain: one row per player per week. Raw weekly production. Join to
-      dim_player on gsis_id. Incremental with a 3-week trailing reprocess
-      window because the NFL issues stat corrections days after games.
+      RAW weekly production only — actual stats for a single week. Contains NO
+      averages, NO trends, NO rolling windows, NO player names. For anything
+      averaged over recent weeks (ppr_l4, opp_share_l4) use fct_player_form
+      instead. For player names, join to dim_player on gsis_id.
     columns:
       - name: player_week_key
         description: Surrogate key from gsis_id, season, week.
@@ -65,7 +66,7 @@ models:
       - name: rushing_yards
         description: Rushing yards that week.
       - name: fantasy_points_ppr
-        description: Full-PPR fantasy points scored that week.
+        description: Full-PPR fantasy points scored that single week.
         data_tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: -10
@@ -75,9 +76,9 @@ models:
   - name: fct_player_form
     description: >
       Grain: one row per player per week, describing trailing form ENTERING
-      that week. Use this for "who is trending up" questions. All rolling
-      windows exclude the current week to prevent leakage. Join to dim_player
-      on gsis_id.
+      that week. THIS is where rolling averages live (ppr_l4, opp_share_l4)
+      and where usage trends live (opp_share_trend). Contains no player names
+      — join to dim_player on gsis_id if names are needed.
     columns:
       - name: gsis_id
         description: nflverse player id. Join key to dim_player.
@@ -103,7 +104,9 @@ models:
       - name: opp_share_l4
         description: Average opportunity share over the prior 4 weeks.
       - name: ppr_l4
-        description: Average PPR fantasy points over the prior 4 weeks.
+        description: >
+          Average PPR fantasy points over the prior 4 weeks. This column exists
+          ONLY here and on mart_waiver_board, not on fct_player_week.
       - name: opp_share_trend
         description: >
           THE USAGE TREND. Change in opportunity share: average of the last 2
@@ -112,8 +115,9 @@ models:
 
   - name: mart_draft_board
     description: >
-      Grain: one row per draftable player. FantasyPros consensus rankings with
-      value over replacement derived from league settings.
+      A FLAT, READY-TO-USE result set with one row per draftable player.
+      Already joined to player names. Answer draft, ranking, and expert
+      disagreement questions by selecting from this table alone — no joins.
     columns:
       - name: sleeper_id
         description: Join key to dim_player.
@@ -132,11 +136,16 @@ models:
       - name: consensus_rank
         description: FantasyPros expert consensus rank. Lower is better.
       - name: pos_rank
-        description: Rank within position.
+        description: Rank within position. Lower is better.
       - name: rank_stdev
         description: >
-          Standard deviation of expert rankings. High means experts disagree,
-          which flags picks where your own read matters most.
+          EXPERT DISAGREEMENT. Standard deviation of expert rankings. Higher
+          means the experts disagree more. Use this column alone for any
+          question about disagreement, consensus, or uncertainty.
+      - name: best_rank
+        description: The most optimistic expert ranking for this player.
+      - name: worst_rank
+        description: The most pessimistic expert ranking for this player.
       - name: ranks_above_replacement
         description: >
           How many spots above the last startable player at this position,
@@ -146,9 +155,11 @@ models:
 
   - name: mart_waiver_board
     description: >
-      Players whose usage is trending up, from the most recent week. Already
-      filtered to RB/WR/TE with a positive usage trend and sorted by trend.
-      Use this for "who should I pick up" questions.
+      A FLAT, READY-TO-USE result set. Already filtered to RB/WR/TE with a
+      positive usage trend, already joined to player names, already sorted by
+      trend descending. Answer "who is trending up", "whose usage is rising",
+      or "who should I pick up" questions by selecting from this table ALONE.
+      Do NOT join it to any other table — it contains no id columns.
     columns:
       - name: full_name
         description: Player name.
@@ -159,7 +170,10 @@ models:
       - name: opp_share_l4
         description: Average opportunity share over the prior 4 weeks.
       - name: trend
-        description: Change in opportunity share. Positive means usage rising.
+        description: >
+          THE USAGE TREND. Change in opportunity share. Positive means usage
+          is rising. Already sorted descending, so higher rows are bigger
+          trends.
       - name: ppr_l4
         description: Average PPR points over the prior 4 weeks.
       - name: adds_24h
