@@ -1,0 +1,4 @@
+name: ff
+type: duckdb
+options:
+  filename: ff.duckdb
