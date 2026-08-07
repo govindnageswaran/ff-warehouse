@@ -1,9 +1,8 @@
-SELECT 
-    player_id as gsis_id,
-    player_display_name as full_name,
+select
+    player_id                       as gsis_id,
+    player_display_name             as full_name,
     position,
-    team  as team_code,
-    opponent_team as opponent_code,
+    team                     as team_code,
     season,
     week,
     season_type,
@@ -16,5 +15,6 @@ SELECT
     rushing_tds,
     fantasy_points,
     fantasy_points_ppr
-FROM {{ source('raw', 'player_stats')}}
+from {{ source('raw', 'player_stats') }}
 where season_type = 'REG'
+  and player_id is not null

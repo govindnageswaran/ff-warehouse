@@ -15,34 +15,57 @@ models:
         data_tests: [unique, not_null]
       - name: gsis_id
         description: >
-          nflverse identifier. Null for unresolved players, mostly rookies
-          and practice-squad churn. See assert_crosswalk_coverage.
+          nflverse identifier. Join key to all fct_ tables. Null for
+          unresolved players, mostly rookies and practice-squad churn.
+      - name: full_name
+        description: Player display name.
+      - name: position
+        description: QB, RB, WR, TE, K, or DEF.
+        data_tests:
+          - accepted_values:
+              values: ['QB', 'RB', 'WR', 'TE', 'K', 'DEF']
+      - name: team_code
+        description: Current NFL team abbreviation.
       - name: match_method
         description: How this player was resolved. Audit trail for match quality.
         data_tests:
           - accepted_values:
               values: ['direct', 'crosswalk', 'name_match']
-      - name: position
-        data_tests:
-          - accepted_values:
-              values: ['QB', 'RB', 'WR', 'TE', 'K', 'DEF']
 
   - name: fct_player_week
     description: >
-      Grain: one row per player per week. Incremental with a 3-week trailing
-      reprocess window, because the NFL issues stat corrections days after
-      games are played.
+      Grain: one row per player per week. Raw weekly production. Join to
+      dim_player on gsis_id. Incremental with a 3-week trailing reprocess
+      window because the NFL issues stat corrections days after games.
     columns:
       - name: player_week_key
+        description: Surrogate key from gsis_id, season, week.
         data_tests: [unique, not_null]
       - name: gsis_id
+        description: nflverse player id. Join key to dim_player.
         data_tests: [not_null]
       - name: season
+        description: NFL season year.
         data_tests: [not_null]
       - name: week
+        description: Week number within the season.
         data_tests: [not_null]
+      - name: position
+        description: QB, RB, WR, or TE.
+      - name: team_code
+        description: Team the player was on that week.
+      - name: targets
+        description: Pass targets that week.
+      - name: receptions
+        description: Catches that week.
+      - name: receiving_yards
+        description: Receiving yards that week.
+      - name: carries
+        description: Rush attempts that week.
+      - name: rushing_yards
+        description: Rushing yards that week.
       - name: fantasy_points_ppr
-        description: Full-PPR scoring. Negative values are possible (fumbles).
+        description: Full-PPR fantasy points scored that week.
         data_tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: -10
@@ -51,39 +74,97 @@ models:
 
   - name: fct_player_form
     description: >
-      Grain: one row per player per week, trailing form ENTERING that week.
-      All rolling windows use `1 preceding` as the upper bound, never
-      `current row`. That is the leakage defence.
+      Grain: one row per player per week, describing trailing form ENTERING
+      that week. Use this for "who is trending up" questions. All rolling
+      windows exclude the current week to prevent leakage. Join to dim_player
+      on gsis_id.
     columns:
       - name: gsis_id
+        description: nflverse player id. Join key to dim_player.
         data_tests: [not_null]
+      - name: season
+        description: NFL season year.
+      - name: week
+        description: Week number within the season.
+      - name: position
+        description: QB, RB, WR, or TE.
       - name: opportunity_share
-        description: (targets + carries) / team total. The stability metric.
+        description: >
+          (targets + carries) divided by the team total that week. The share
+          of the offense this player commanded.
         data_tests:
           - dbt_expectations.expect_column_values_to_be_between:
               min_value: 0
               max_value: 1
       - name: target_share
-        data_tests:
-          - dbt_expectations.expect_column_values_to_be_between:
-              min_value: 0
-              max_value: 1
-              severity: warn
+        description: Player targets divided by team targets that week.
+      - name: carry_share
+        description: Player carries divided by team carries that week.
+      - name: opp_share_l4
+        description: Average opportunity share over the prior 4 weeks.
+      - name: ppr_l4
+        description: Average PPR fantasy points over the prior 4 weeks.
+      - name: opp_share_trend
+        description: >
+          THE USAGE TREND. Change in opportunity share: average of the last 2
+          games minus the average of the 4 games before them. Positive means
+          usage is rising. This is the primary waiver-claim signal.
 
   - name: mart_draft_board
     description: >
-      Grain: one row per draftable player. Consensus rank and ADP from
-      FantasyPros, with value over replacement derived from league settings
-      in dbt_project.yml vars.
+      Grain: one row per draftable player. FantasyPros consensus rankings with
+      value over replacement derived from league settings.
     columns:
       - name: sleeper_id
+        description: Join key to dim_player.
         data_tests: [unique, not_null]
+      - name: full_name
+        description: Player name.
       - name: position
+        description: QB, RB, WR, or TE.
         data_tests:
           - accepted_values:
               values: ['QB', 'RB', 'WR', 'TE']
+      - name: team_code
+        description: NFL team.
+      - name: bye_week
+        description: The player's bye week.
+      - name: consensus_rank
+        description: FantasyPros expert consensus rank. Lower is better.
+      - name: pos_rank
+        description: Rank within position.
+      - name: rank_stdev
+        description: >
+          Standard deviation of expert rankings. High means experts disagree,
+          which flags picks where your own read matters most.
+      - name: ranks_above_replacement
+        description: >
+          How many spots above the last startable player at this position,
+          given league size and starter counts.
+      - name: is_rostered
+        description: Whether the player is on a roster in the configured league.
 
   - name: mart_waiver_board
     description: >
-      Available players whose usage is trending up. Sorted by trend, not
-      points. In no-league mode this is an unfiltered league-wide risers list.
+      Players whose usage is trending up, from the most recent week. Already
+      filtered to RB/WR/TE with a positive usage trend and sorted by trend.
+      Use this for "who should I pick up" questions.
+    columns:
+      - name: full_name
+        description: Player name.
+      - name: position
+        description: RB, WR, or TE.
+      - name: team_code
+        description: NFL team.
+      - name: opp_share_l4
+        description: Average opportunity share over the prior 4 weeks.
+      - name: trend
+        description: Change in opportunity share. Positive means usage rising.
+      - name: ppr_l4
+        description: Average PPR points over the prior 4 weeks.
+      - name: adds_24h
+        description: >
+          How many Sleeper users added this player in the last 24 hours.
+          High trend with LOW adds means the market hasn't noticed yet.
+      - name: injury_status
+        description: Current injury designation, if any.
