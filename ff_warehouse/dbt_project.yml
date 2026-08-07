@@ -19,8 +19,6 @@ models:
     staging:
       # Views: cheap, always fresh, and nothing queries staging directly.
       +materialized: view
-    intermediate:
-      +materialized: view
     marts:
       # Tables: queried repeatedly by dashboards and the AI layer, so pay
       # the build cost once instead of on every read.

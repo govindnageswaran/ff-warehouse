@@ -7,3 +7,4 @@ dbt_packages/
 logs/
 .env
 reports/node_modules/
+reports/sources/ff/ff.duckdb
